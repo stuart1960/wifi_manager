@@ -354,8 +354,8 @@ class WifiPasswordViewer(tk.Tk):
 
         self.tree.column(
             "ssid",
-            width=450,
-            anchor="w"
+            width=500,
+            stretch=True
         )
 
         self.tree.heading(
@@ -366,8 +366,8 @@ class WifiPasswordViewer(tk.Tk):
 
         self.tree.column(
             "status",
-            width=100,
-            anchor="center"
+            width=80,
+            stretch=False
         )
 
         self.tree.pack(
@@ -496,6 +496,9 @@ class WifiPasswordViewer(tk.Tk):
 
         self.all_profiles = profiles
 
+        self.sort_column = None
+        self.sort_reverse = False
+
         for item in self.tree.get_children():
             self.tree.delete(item)
 
@@ -516,6 +519,12 @@ class WifiPasswordViewer(tk.Tk):
         else:
             self.status.set(
                 "No Wi‑Fi profiles found."
+            )
+
+        if self.sort_column:
+            self._sort_tree(
+                self.sort_column,
+                self.sort_reverse
             )
 
     # ============================================================
@@ -540,6 +549,9 @@ class WifiPasswordViewer(tk.Tk):
 
     def _sort_tree(self, column, reverse):
 
+        self.sort_column = column
+        self.sort_reverse = reverse
+
         data = [
             (
                 self.tree.set(item, column),
@@ -562,11 +574,14 @@ class WifiPasswordViewer(tk.Tk):
 
         self.tree.heading(
             column,
-            command=lambda: self._sort_tree(
+            command=lambda:
+            self._sort_tree(
                 column,
                 not reverse
             )
         )
+
+        self.sort_reverse = reverse
 
     def _clear_search(self):
         self.search_var.set("")
