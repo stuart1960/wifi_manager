@@ -217,7 +217,7 @@ class WifiPasswordViewer(tk.Tk):
         super().__init__()
         self.title("Wi‑Fi Password Viewer")
         self.geometry("700x800")
-        self.minsize(700, 700)
+        self.minsize(600, 700)
         self.resizable(True, True)
 
         self.manager = WifiManager(SYSTEM)
